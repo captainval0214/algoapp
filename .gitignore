@@ -24,3 +24,5 @@ Assets/Utils/entry.py
 Assets/Utils/liquidity_features.py
 Assets/Utils/poi.py
 Assets/Utils/simulator.py
+frontend/node_modules/
+frontend/dist/

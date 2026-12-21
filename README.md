@@ -48,6 +48,11 @@ Open the dashboard at `http://127.0.0.1:5500/dashboard.html`. The FastAPI servic
 
 Press `Ctrl+C` in the terminal to stop both servers.
 
+## Deploy on Render
+
+The root `render.yaml` defines a single Python web service. Render installs the API requirements, builds the Vite frontend into `frontend/dist`, and starts Uvicorn on Render's assigned port. FastAPI serves the built pages and API from the same origin.
+
+To deploy, create a Blueprint in Render and connect this repository. Render reads the service configuration and database paths from `render.yaml`. The bundled SQLite snapshots provide the demo data; this setup does not create a separate database service or persistent disk.
 ## Privacy boundary
 
 The proprietary strategy implementation and private calculation modules are intentionally excluded from this repository. This portfolio build exposes the frontend-facing API and selected saved demonstration outputs; it does not publish the private strategy engine or its training workflow.

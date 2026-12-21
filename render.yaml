@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: algoapp-portfolio
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-web.txt && npm --prefix frontend install && npm --prefix frontend run build
+    startCommand: uvicorn server:api --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.10"
+      - key: DB_ROOT
+        value: Assets/Data/DataBase
+      - key: CANDLE_SHAPE_DB_PATH
+        value: Classes/candle_shape.db
+      - key: CANDLE_SHAPE_MODEL_DIR
+        value: Models
+      - key: POI_DB_PATH
+        value: PriceAction/poi.db
+      - key: CANDLE_CLOSURE_DB_PATH
+        value: PriceAction/candle_closure.db
+      - key: CANDLE_CACHE_DB_PATH
+        value: Cache/time_cache.db
+      - key: ENTRY_TRADES_DB_PATH
+        value: Trades/entry_trades.db
+      - key: CISD_PATH
+        value: PriceAction/cisd.db
+      - key: CANDLE_RELATIONSHIP_DB_PATH
+        value: PriceAction/candle_relationship.db
+      - key: POI_MITIGATION_DB_PATH
+        value: PriceAction/poi_mitigation.db
+      - key: PREV_CANDLE_EV_DB_PATH
+        value: PriceAction/prev_candle_event.db
+      - key: CANDLE_TRADES_DB_PATH
+        value: Trades/candle_trades.db
+      - key: CALENDAR_DB_PATH
+        value: Macro/calendar.db

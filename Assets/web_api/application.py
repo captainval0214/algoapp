@@ -1,5 +1,8 @@
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from Assets.web_api.Controllers.chart import router as chart_router
 from Assets.web_api.Controllers.calendar import router as calendar_router
@@ -41,5 +44,9 @@ def create_api() -> FastAPI:
     @api.get("/api/health")
     def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+    if frontend_dist.is_dir():
+        api.mount("/", StaticFiles(directory=str(frontend_dist), html=True), name="frontend")
 
     return api
