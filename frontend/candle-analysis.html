@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis - Algo Trader</title>
+    <link rel="stylesheet" href="/src/shared/base.css">
+    <link rel="stylesheet" href="/src/shared/module-pages.css">
+    <link rel="stylesheet" href="/src/pages/analysis/style.css">
+    <link rel="icon" type="image/svg+xml" href="/src/img/favicon.svg">
+    <meta name="theme-color" content="#070b13">
+    <meta name="algo-api-base" content="">
+    <script type="module" src="/src/shared/sidebar.js"></script>
+    <script defer src="/src/shared/relationship-visual.js"></script>
+    <script defer src="/src/shared/interaction-patterns.js"></script>
+    <script src="/src/shared/api-config.js" defer></script>
+    <script src="/src/shared/api-client.js" defer></script>
+    <script defer src="/src/pages/analysis/main.js"></script>
+    <link rel="stylesheet" href="/src/shared/terminal-theme.css">
+</head>
+<body data-page="analysis">
+<div id="app" class="app-shell">
+    <aside id="sidebar-root" class="sidebar"></aside>
+    <div class="app-main">
+        <header class="topbar analysis-topbar">
+            <div class="page-title">
+                <p class="eyebrow">TIMESTAMP LOOKUP</p>
+                <h1>Candle Analysis</h1>
+            </div>
+            <span id="analysis-status" class="module-status-pill" role="status" aria-live="polite">
+                Choose a market and candle time.
+            </span>
+        </header>
+
+        <main class="module-page analysis-page">
+            <section class="module-panel glass-surface analysis-filter-panel" aria-label="Analysis market filters">
+                <div class="analysis-filter-row">
+                    <span class="filter-label">SYMBOL</span>
+                    <div id="analysis-symbols" class="filter-chip-grid" role="group" aria-label="Select symbol"></div>
+                </div>
+                <div class="analysis-filter-row">
+                    <span class="filter-label">TIMEFRAME</span>
+                    <div id="analysis-timeframes" class="filter-chip-grid" role="group" aria-label="Select timeframe"></div>
+                </div>
+                <div class="analysis-filter-row compare-filter-row">
+                    <span class="filter-label">COMPARE</span>
+                    <div id="analysis-compare-symbols" class="filter-chip-grid" role="group" aria-label="Optional comparison symbol"></div>
+                </div>
+            </section>
+
+            <section class="analysis-time-panel glass-surface" aria-label="Choose candle time">
+                <div class="time-entry-copy">
+                    <span class="filter-label">CANDLE TIME · NEW YORK</span>
+                    <small>Choose a New York timestamp or load the latest saved candle.</small>
+                </div>
+                <div class="time-entry-actions">
+                    <div class="datetime-control">
+                        <span class="datetime-icon" aria-hidden="true">◷</span>
+                        <input id="analysis-candle-time" type="datetime-local" step="60" lang="en-GB" aria-label="Candle date and time in New York">
+                        <span class="datetime-zone">NY</span>
+                    </div>
+                    <button id="latest-candle-button" class="latest-candle-button" type="button">
+                        <span class="latest-live-dot" aria-hidden="true"></span>
+                        <span><small>LOCAL</small><strong>Use latest saved</strong></span>
+                        <span class="latest-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button id="analyze-candle-button" class="primary-button analyze-button" type="button">
+                        Analyze candle
+                    </button>
+                </div>
+            </section>
+
+            <section id="analysis-empty-state" class="analysis-empty glass-surface" aria-live="polite">
+                <span class="empty-orbit" aria-hidden="true"><span></span></span>
+                <div>
+                    <h2>Ready when you are</h2>
+                    <p>Select a symbol and timeframe, then choose a time or load the latest available candle.</p>
+                </div>
+            </section>
+
+            <section id="analysis-results" class="analysis-results" hidden>
+                <article class="analysis-candle-card glass-surface">
+                    <div class="analysis-candle-heading">
+                        <div>
+                            <p class="eyebrow">SELECTED MARKET BAR</p>
+                            <h2 id="result-market-title">—</h2>
+                            <p id="result-market-time" class="result-market-time">—</p>
+                        </div>
+                        <div id="result-pattern-summary" class="analysis-pattern-summary">
+                            <span id="result-interaction-setup" class="pattern-type-badge">—</span>
+                            <p id="result-interaction-description" class="analysis-pattern-description">Interaction pattern will appear here.</p>
+                            <code id="result-interaction-id" class="signature-badge">—</code>
+                        </div>
+                    </div>
+                    <div class="candle-pair-grid">
+                        <section class="candle-summary" aria-label="Selected candle">
+                            <div class="candle-summary-heading">
+                                <span class="bar-role current-role">CURRENT CANDLE</span>
+                                <time id="result-current-time">—</time>
+                            </div>
+                            <div id="result-current-ohlc" class="ohlc-grid"></div>
+                            <span id="result-current-spread" class="spread-stat">Spread · —</span>
+                        </section>
+                        <section class="candle-summary previous-summary" aria-label="Previous candle">
+                            <div class="candle-summary-heading">
+                                <span class="bar-role previous-role">PREVIOUS CANDLE</span>
+                                <time id="result-previous-time">—</time>
+                            </div>
+                            <div id="result-previous-ohlc" class="ohlc-grid"></div>
+                            <span id="result-previous-spread" class="spread-stat">Spread · —</span>
+                        </section>
+                    </div>
+                    <section class="interaction-plot-wrap" aria-label="Current and previous candle comparison">
+                        <div class="plot-heading">
+                            <span>PRICE INTERACTION</span>
+                            <span><i class="plot-key previous-key"></i> Previous bar levels <i class="plot-key current-key"></i> Candle range</span>
+                        </div>
+                        <div id="result-interaction-plot" class="interaction-plot"></div>
+                    </section>
+                </article>
+
+                <div class="analysis-detail-grid">
+                    <article class="detail-panel glass-surface">
+                        <header class="detail-panel-heading">
+                            <div><p class="eyebrow">PRICE RELATIONSHIPS</p><h2>Candle interaction</h2></div>
+                            <span class="interaction-feature-note">Direction kept separate</span>
+                        </header>
+                        <div id="result-interaction-sketch" class="interaction-sketch"></div>
+                        <div id="result-interaction" class="interaction-detail-list"></div>
+                    </article>
+
+                    <article class="detail-panel glass-surface">
+                        <header class="detail-panel-heading">
+                            <div><p class="eyebrow">CANDLE SHAPE</p><h2>Geometry</h2></div>
+                            <span id="result-geometry-id" class="small-id-badge">—</span>
+                        </header>
+                        <div id="result-geometry-sketch" class="geometry-sketch"></div>
+                        <div id="result-geometry" class="geometry-content"></div>
+                    </article>
+
+                    <article class="detail-panel glass-surface relationship-detail-panel">
+                        <header class="detail-panel-heading">
+                            <div><p class="eyebrow">SYMBOL PAIR</p><h2>Relationships</h2></div>
+                            <span id="result-compare-pair" class="small-id-badge">No comparison</span>
+                        </header>
+                        <div id="result-relationships" class="relationship-detail-content"></div>
+                    </article>
+                </div>
+
+                <article class="detail-panel glass-surface cluster-detail-panel">
+                    <header class="detail-panel-heading">
+                        <div><p class="eyebrow">CANDLE SHAPE CLUSTER</p><h2>Model assignment &amp; centers</h2></div>
+                        <span id="result-cluster-class" class="cluster-class-badge">Unavailable</span>
+                    </header>
+                    <div class="cluster-overview">
+                        <div id="result-cluster-assignment" class="cluster-assignment"></div>
+                        <div class="cluster-center-explainer">
+                            <strong>Learned shape centers</strong>
+                            <span>Each candle shows the center’s upper wick, body, and lower wick proportions. The assigned center is highlighted.</span>
+                        </div>
+                    </div>
+                    <div id="result-cluster-centers" class="cluster-center-grid"></div>
+                </article>
+
+                <article class="detail-panel glass-surface mitigation-detail-panel">
+                    <header class="detail-panel-heading">
+                        <div><p class="eyebrow">SAVED TOUCH EVENTS</p><h2>POI mitigations</h2></div>
+                        <span id="result-mitigation-count" class="count-badge">0</span>
+                    </header>
+                    <div id="result-mitigations" class="mitigation-card-grid"></div>
+                </article>
+
+                <article class="detail-panel glass-surface previous-event-detail-panel">
+                    <header class="detail-panel-heading">
+                        <div><p class="eyebrow">PREVIOUS-CANDLE SWEEPS</p><h2>Previous candle events</h2></div>
+                        <span id="result-prev-candle-event-count" class="count-badge">0</span>
+                    </header>
+                    <div id="result-prev-candle-events" class="previous-event-card-grid"></div>
+                </article>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+# Market Analysis Terminal
+
+A portfolio demo of a multi-page foreign-exchange analytics workspace. The browser interface talks to a Python API that reads bundled market snapshots and selected precomputed analysis from local SQLite databases.
+
+## What the demo includes
+
+- **Dashboard:** summary cards and coverage for the bundled sample period.
+- **Market chart:** candle history and interactive chart views for the public display timeframes.
+- **Candle analysis:** inspect candle-level observations and price-action patterns.
+- **Candle geometry:** explore saved candle-shape profiles and model centers. Model training is not exposed by the public app.
+- **Price-action views:** interactions, relationships, closures, points of interest, and POI mitigations.
+- **Economic calendar:** locally stored events displayed in New York time.
+- **Trade explorer:** explains that trade records require the complete application and its resource-specific signature.
+
+## Data and provenance
+
+The bundled market snapshots were collected from IC Markets through MetaTrader 5 and stored locally in SQLite. The portfolio dashboard highlights data from the last two weeks of November 2026. The calendar snapshot is also stored locally.
+
+These are saved demonstration snapshots. The public app reads the bundled data; it does not need a running MetaTrader terminal to display the portfolio views.
+
+## Architecture
+
+- `frontend/` contains the multi-page HTML, CSS, and JavaScript interface.
+- `Assets/web_api/` contains the FastAPI controllers and application-facing services.
+- `Assets/Logics/` contains the public-facing analysis helpers used by the API.
+- `Assets/Data/DataBase/` contains the local SQLite snapshots and saved shape model.
+- `app_public.py` assembles the public FastAPI application.
+- `server.py` serves the API, and `run_web.py` starts the API and frontend development servers together.
+
+## Run locally
+
+From the project root, create and activate a virtual environment, then install the web dependencies:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements-web.txt
+```
+
+Start both local servers:
+
+```powershell
+python run_web.py
+```
+
+Open the dashboard at `http://127.0.0.1:5500/dashboard.html`. The FastAPI service is at `http://127.0.0.1:8001`, with interactive API documentation at `http://127.0.0.1:8001/docs`.
+
+Press `Ctrl+C` in the terminal to stop both servers.
+
+## Privacy boundary
+
+The proprietary strategy implementation and private calculation modules are intentionally excluded from this repository. This portfolio build exposes the frontend-facing API and selected saved demonstration outputs; it does not publish the private strategy engine or its training workflow.

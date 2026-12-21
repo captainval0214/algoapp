@@ -1,0 +1,42 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071426"/>
+      <stop offset="100%" stop-color="#020814"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#9BAEC8"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0759D8"/>
+      <stop offset="100%" stop-color="#12D6F2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+
+  <!-- Subtle market candles -->
+  <g fill="#164477" opacity=".45">
+    <path d="M15 77h5v17h-5z M17 70v34h1v-34z"/>
+    <path d="M29 65h5v19h-5z M31 59v31h1V59z"/>
+    <path d="M43 54h5v21h-5z M45 47v35h1V47z"/>
+    <path d="M85 42h5v15h-5z M87 35v28h1V35z"/>
+    <path d="M99 31h5v18h-5z M101 24v33h1V24z"/>
+    <path d="M113 22h5v19h-5z M115 15v34h1V15z"/>
+  </g>
+
+  <!-- A monogram -->
+  <path d="M19 94 L58 29 L78 61 L68 67 L58 50 L33 94 Z"
+        fill="url(#silver)"/>
+
+  <!-- T monogram -->
+  <path d="M67 58 H112 L105 66 H94 V96 H83 V66 H75 Z"
+        fill="url(#silver)"/>
+
+  <!-- Dynamic algorithmic signal -->
+  <path d="M20 94 C43 77 67 61 113 47
+           C91 51 66 58 43 75 Z"
+        fill="url(#blue)"/>
+</svg>

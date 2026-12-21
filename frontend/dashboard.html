@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Algo Trader</title>
+    <link rel="stylesheet" href="/src/shared/base.css">
+    <link rel="stylesheet" href="/src/pages/dashboard/style.css">
+    <link rel="icon" type="image/svg+xml" href="/src/img/favicon.svg">
+    <meta name="theme-color" content="#05070c">
+    <meta name="algo-api-base" content="">
+    <script type="module" src="/src/shared/sidebar.js"></script>
+    <script src="/src/shared/api-config.js" defer></script>
+    <script src="/src/shared/api-client.js" defer></script>
+    <script defer src="/src/pages/dashboard/main.js"></script>
+    <link rel="stylesheet" href="/src/shared/terminal-theme.css">
+</head>
+<body data-page="dashboard">
+<div id="app" class="app-shell">
+    <aside id="sidebar-root" class="sidebar"></aside>
+    <div class="app-main">
+        <header class="topbar dashboard-topbar">
+            <div class="page-title">
+                <p class="eyebrow">SYSTEM OVERVIEW</p>
+                <h1>Dashboard</h1>
+            </div>
+            <div class="dashboard-actions">
+                <p id="dashboard-updated" class="dashboard-updated">Not refreshed yet.</p>
+                <button id="refresh-dashboard" class="secondary-button" type="button">
+                    Refresh data
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard-page">
+            <section class="dashboard-intro">
+                <div>
+                    <h2>Trading data at a glance</h2>
+                    <p>Monitor service data, database coverage, and the latest cached bars.</p>
+                </div>
+                <p
+                    id="dashboard-status"
+                    class="dashboard-status"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Connecting to dashboard data…
+                </p>
+            </section>
+
+            <aside class="dashboard-data-notice" aria-label="Portfolio data coverage">
+                <span class="dashboard-data-notice-mark" aria-hidden="true">!</span>
+                <div class="dashboard-data-notice-copy">
+                    <span class="dashboard-data-notice-label">PORTFOLIO DATA COVERAGE</span>
+                    <strong>Historical demo data only</strong>
+                    <span>This view shows data from the last two weeks of November 2026.</span>
+                </div>
+                <span class="dashboard-data-window-badge">NOV 2026 <i>·</i> LAST 2 WEEKS</span>
+            </aside>
+
+            <section class="stat-grid" aria-label="Application summary">
+                <article class="stat-card">
+                    <span class="stat-label">Tracked symbols</span>
+                    <strong id="stat-symbols">—</strong>
+                    <span class="stat-hint">Symbols present in the time cache</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Cached streams</span>
+                    <strong id="stat-cache-streams">—</strong>
+                    <span class="stat-hint">Symbol and timeframe cursors</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Databases</span>
+                    <strong id="stat-databases">—</strong>
+                    <span class="stat-hint">Configured application databases</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Stored records</span>
+                    <strong id="stat-records">—</strong>
+                    <span class="stat-hint">Across the reported tables</span>
+                </article>
+            </section>
+
+            <section class="terminal-shortcuts" aria-label="Trading workspace shortcuts">
+                <a class="terminal-shortcut" href="/chart.html">
+                    <span class="terminal-shortcut-kicker">01 · MARKET VIEW</span>
+                    <strong>Price chart</strong>
+                    <small>Inspect saved candles across your available timeframes.</small>
+                    <span class="terminal-shortcut-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="terminal-shortcut" href="/visualization.html">
+                    <span class="terminal-shortcut-kicker">02 · DATA LAYERS</span>
+                    <strong>Market map</strong>
+                    <small>Explore candle history alongside saved POI overlays.</small>
+                    <span class="terminal-shortcut-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="terminal-shortcut" href="/candle-analysis.html">
+                    <span class="terminal-shortcut-kicker">03 · BAR REVIEW</span>
+                    <strong>Candle analysis</strong>
+                    <small>Inspect a selected candle and its stored relationships.</small>
+                    <span class="terminal-shortcut-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="terminal-shortcut" href="/relationships.html">
+                    <span class="terminal-shortcut-kicker">04 · CORRELATION</span>
+                    <strong>Relationships</strong>
+                    <small>Review saved cross-pair observations and summaries.</small>
+                    <span class="terminal-shortcut-arrow" aria-hidden="true">↗</span>
+                </a>
+            </section>
+
+            <section class="dashboard-grid">
+                <article class="dashboard-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Time cache</h2>
+                            <p>Latest closed candle recorded for each symbol and timeframe.</p>
+                        </div>
+                        <span id="cache-count" class="count-badge">—</span>
+                    </div>
+                    <div id="time-cache-groups" class="cache-groups">
+                        <p class="empty-state">Waiting for dashboard data.</p>
+                    </div>
+                </article>
+
+                <article class="dashboard-panel database-inventory-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Database inventory</h2>
+                            <p>Select a database to inspect its tables and columns.</p>
+                        </div>
+                        <span id="database-count" class="count-badge">—</span>
+                    </div>
+                    <div id="database-cards" class="database-card-grid">
+                        <p class="empty-state">Waiting for dashboard data.</p>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+</div>
+
+<dialog id="database-modal" class="database-modal" aria-labelledby="database-modal-title">
+    <div class="database-modal-content">
+        <header class="database-modal-header">
+            <div>
+                <p class="eyebrow">DATABASE DETAILS</p>
+                <h2 id="database-modal-title">Database</h2>
+            </div>
+            <button
+                id="close-database-modal"
+                class="modal-close"
+                type="button"
+                aria-label="Close database details"
+            >×</button>
+        </header>
+        <div id="database-modal-summary" class="database-modal-summary"></div>
+        <div id="database-modal-tables" class="database-table-list"></div>
+    </div>
+</dialog>
+</body>
+</html>

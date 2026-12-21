@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economic Calendar - Algo Trader</title>
+    <link rel="stylesheet" href="/src/shared/base.css">
+    <link rel="stylesheet" href="/src/shared/module-pages.css">
+    <link rel="stylesheet" href="/src/pages/calendar/style.css">
+    <link rel="icon" type="image/svg+xml" href="/src/img/favicon.svg">
+    <meta name="theme-color" content="#070b13">
+    <meta name="algo-api-base" content="">
+    <script type="module" src="/src/shared/sidebar.js"></script>
+    <script src="/src/shared/api-config.js" defer></script>
+    <script src="/src/shared/api-client.js" defer></script>
+    <script defer src="/src/pages/calendar/main.js"></script>
+    <link rel="stylesheet" href="/src/shared/terminal-theme.css">
+</head>
+<body data-page="calendar">
+<div id="app" class="app-shell">
+    <aside id="sidebar-root" class="sidebar"></aside>
+    <div class="app-main">
+        <header class="topbar calendar-topbar">
+            <div class="page-title"><p class="eyebrow">EVENT RISK · NEW YORK TIME</p><h1>Economic Calendar</h1></div>
+            <span id="calendar-status" class="module-status-pill" role="status" aria-live="polite">Loading supplied calendar data…</span>
+        </header>
+        <main class="module-page calendar-page">
+            <section class="calendar-intro glass-surface">
+                <div><span class="calendar-live-dot"></span><strong>Calendar snapshot</strong><span>Read-only events from the supplied Forex Factory CSV.</span></div>
+                <span id="calendar-source" class="calendar-source">Source: —</span>
+            </section>
+            <section class="calendar-filter-panel glass-surface" aria-label="Filter economic calendar events">
+                <label>FROM · NY<input id="calendar-from" type="date"></label>
+                <label>TO · NY<input id="calendar-to" type="date"></label>
+                <label>CURRENCY<select id="calendar-currency"><option value="ALL">All currencies</option></select></label>
+                <label>IMPACT<select id="calendar-impact"><option value="ALL">All impact levels</option><option>High</option><option>Medium</option><option>Low</option><option>None</option></select></label>
+                <label class="calendar-search-label">SEARCH<input id="calendar-search" type="search" placeholder="Event name or currency"></label>
+                <button id="calendar-reset" class="secondary-button" type="button">Reset filters</button>
+            </section>
+            <section class="calendar-stats" aria-label="Calendar summary">
+                <article class="calendar-stat glass-surface"><span>Visible events</span><strong id="calendar-count">—</strong></article>
+                <article class="calendar-stat glass-surface"><span>High impact</span><strong id="calendar-high-count">—</strong></article>
+                <article class="calendar-stat glass-surface"><span>Coverage</span><strong id="calendar-coverage">—</strong></article>
+            </section>
+            <section class="calendar-table-panel glass-surface">
+                <header><div><p class="eyebrow">SCHEDULED RELEASES</p><h2>Event stream</h2></div><span class="calendar-timezone">All event times shown in New York time</span></header>
+                <div class="calendar-table-scroll">
+                    <table class="calendar-table">
+                        <thead><tr><th>DATE · NY</th><th>TIME</th><th>CURRENCY</th><th>IMPACT</th><th>EVENT</th><th>UTC</th></tr></thead>
+                        <tbody id="calendar-events"><tr><td colspan="6" class="calendar-empty">Loading calendar snapshot…</td></tr></tbody>
+                    </table>
+                </div>
+                <p id="calendar-empty-note" class="calendar-footnote">Actual and forecast values are not present in this CSV snapshot.</p>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

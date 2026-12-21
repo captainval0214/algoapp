@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trades - Algo Trader</title>
+    <link rel="stylesheet" href="/src/shared/base.css">
+    <link rel="stylesheet" href="/src/shared/module-pages.css">
+    <link rel="stylesheet" href="/src/pages/trades/style.css">
+    <link rel="icon" type="image/svg+xml" href="/src/img/favicon.svg">
+    <meta name="theme-color" content="#070b13">
+    <meta name="algo-api-base" content="">
+    <script type="module" src="/src/shared/sidebar.js"></script>
+    <script src="/src/shared/api-config.js" defer></script>
+    <script src="/src/shared/api-client.js" defer></script>
+    <script defer src="/src/pages/trades/main.js"></script>
+    <link rel="stylesheet" href="/src/shared/terminal-theme.css">
+</head>
+<body data-page="trades">
+<div id="app" class="app-shell">
+    <aside id="sidebar-root" class="sidebar"></aside>
+    <div class="app-main">
+        <header class="topbar trades-topbar">
+            <div class="page-title">
+                <p class="eyebrow">TRADE RECORDS</p>
+                <h1>Trade explorer</h1>
+            </div>
+            <div class="trades-header-actions">
+                <span id="trades-status" class="module-status-pill" role="status" aria-live="polite">Loading trades…</span>
+                <button id="refresh-trades" class="secondary-button" type="button">Refresh</button>
+            </div>
+        </header>
+
+        <main class="module-page trades-page">
+            <aside id="trade-availability-note" class="trade-availability-note" role="note">
+                Trade records are available only in the complete application. This portfolio build omits the resource-specific signature and private execution records.
+            </aside>
+            <section class="module-panel glass-surface trades-filter-panel" aria-label="Trade filters">
+                <div class="trade-filter-row">
+                    <span class="filter-label">SYMBOL</span>
+                    <div id="trade-symbol-filters" class="filter-chip-grid" role="group" aria-label="Filter trades by symbol"></div>
+                </div>
+                <div class="trade-filter-row">
+                    <span class="filter-label">TIMEFRAME</span>
+                    <div id="trade-timeframe-filters" class="filter-chip-grid" role="group" aria-label="Filter trades by timeframe"></div>
+                </div>
+                <div class="trade-filter-row">
+                    <span class="filter-label">STATUS</span>
+                    <div id="trade-status-filters" class="filter-chip-grid" role="group" aria-label="Filter trades by status"></div>
+                </div>
+                <div class="trade-filter-row">
+                    <span class="filter-label">DIRECTION</span>
+                    <div id="trade-direction-filters" class="filter-chip-grid" role="group" aria-label="Filter trades by direction"></div>
+                </div>
+                <div class="trade-filter-row">
+                    <span class="filter-label">PERIOD</span>
+                    <div id="trade-period-filters" class="filter-chip-grid" role="group" aria-label="Filter trades by date window"></div>
+                </div>
+                <div class="trade-filter-row">
+                    <span class="filter-label">TARGET R</span>
+                    <div id="trade-target-filters" class="filter-chip-grid" role="group" aria-label="Filter trades by target risk reward"></div>
+                </div>
+            </section>
+
+            <section class="trades-summary" aria-label="Trade summary">
+                <article class="trade-summary-card glass-surface" data-accent="blue">
+                    <span>Trades in view</span><strong id="summary-total-count">—</strong>
+                    <small id="summary-outcome-count">Wins — · Losses — · BE —</small>
+                </article>
+                <article class="trade-summary-card glass-surface" data-accent="mint">
+                    <span>Win rate</span><strong id="summary-win-rate">—</strong>
+                    <small>Wins ÷ wins + losses</small>
+                </article>
+                <article class="trade-summary-card glass-surface" data-accent="violet">
+                    <span>Net realized</span><strong id="summary-net-r">—</strong>
+                    <small>Closed trades, in R</small>
+                </article>
+                <article class="trade-summary-card glass-surface" data-accent="blue">
+                    <span>Average realized</span><strong id="summary-average-r">—</strong>
+                    <small>Per closed trade, in R</small>
+                </article>
+                <article class="trade-summary-card glass-surface" data-accent="amber">
+                    <span>Profit factor</span><strong id="summary-profit-factor">—</strong>
+                    <small>Gross wins ÷ gross losses</small>
+                </article>
+                <article class="trade-summary-card glass-surface" data-accent="mint">
+                    <span>Open / pending</span><strong id="summary-active-count">—</strong>
+                    <small id="summary-other-count">Unfilled — · Candle — · CISD —</small>
+                </article>
+            </section>
+
+            <section class="trades-toolbar" aria-label="Trade list controls">
+                <div class="trade-type-tabs" role="group" aria-label="Choose trade category">
+                    <button class="trade-type-tab" type="button" data-kind="all" aria-pressed="true">All trades</button>
+                    <button class="trade-type-tab" type="button" data-kind="candle" aria-pressed="false">Candle baseline</button>
+                    <button class="trade-type-tab" type="button" data-kind="cisd" aria-pressed="false">CISD orders</button>
+                </div>
+                <span id="trade-limit-note" class="trade-limit-note">Stats use the latest loaded records.</span>
+            </section>
+
+            <section id="trade-groups" class="trade-groups">
+                <article id="candle-trade-panel" class="trade-panel glass-surface" data-panel="candle">
+                    <header class="trade-panel-heading">
+                        <div><p class="eyebrow">CLOSE ENTRY</p><h2>Candle baseline trades</h2></div>
+                        <span id="candle-trade-count" class="module-badge">—</span>
+                    </header>
+                    <div id="candle-trade-list" class="trade-card-grid">
+                        <p class="trade-empty">Loading candle baseline trades…</p>
+                    </div>
+                </article>
+
+                <article id="cisd-trade-panel" class="trade-panel glass-surface" data-panel="cisd">
+                    <header class="trade-panel-heading">
+                        <div><p class="eyebrow">CISD SETUPS</p><h2>CISD orders</h2></div>
+                        <span id="cisd-trade-count" class="module-badge">—</span>
+                    </header>
+                    <div id="cisd-trade-list" class="trade-card-grid">
+                        <p class="trade-empty">Loading CISD orders…</p>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

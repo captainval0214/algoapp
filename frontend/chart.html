@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chart - Algo Trader</title>
+    <link rel="stylesheet" href="/src/shared/base.css">
+    <link rel="stylesheet" href="/src/pages/chart/style.css">
+    <link rel="icon" type="image/svg+xml" href="/src/img/logo.svg">
+    <meta name="theme-color" content="#05070c">
+    <meta name="algo-api-base" content="">
+    <script src="https://unpkg.com/lightweight-charts@5.0.0/dist/lightweight-charts.standalone.production.js" defer></script>
+    <script type="module" src="/src/shared/sidebar.js"></script>
+    <script src="/src/shared/api-config.js" defer></script>
+    <script src="/src/shared/api-client.js" defer></script>
+    <script defer src="/src/pages/chart/main.js"></script>
+    <link rel="stylesheet" href="/src/shared/terminal-theme.css">
+</head>
+<body data-page="chart">
+<div id="app" class="app-shell">
+    <aside id="sidebar-root" class="sidebar"></aside>
+    <div class="app-main">
+        <header class="topbar">
+            <a class="brand" href="/dashboard.html" aria-label="Algo Trader dashboard">
+                <span class="brand-mark">AT</span>
+                <span>Market chart</span>
+            </a>
+        </header>
+
+        <main class="chart-workspace">
+            <section class="chart-controls toolbar">
+                <label>
+                    Symbol
+                    <select id="chart-symbol">
+                        <option>EURUSD</option>
+                        <option>GBPUSD</option>
+                        <option>USDJPY</option>
+                        <option>GBPJPY</option>
+                    </select>
+                </label>
+                <label>
+                    Timeframe
+                    <select id="chart-timeframe">
+                        <option selected>M15</option>
+                        <option>M30</option>
+                        <option>H1</option>
+                        <option >H4</option>
+                        <option>D1</option>
+                        <option>W1</option>
+                    </select>
+                </label>
+                <label>
+                    From
+                    <input id="start-date" type="date">
+                </label>
+                <button id="load-chart" class="primary-button">Load chart</button>
+            </section>
+
+            <section class="chart-panel">
+                <div id="chart" aria-label="Candlestick chart"></div>
+                <p id="status" class="chart-status" role="status" aria-live="polite">
+                    Choose a start date and load the chart.
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            Charting by
+            <a href="https://www.tradingview.com/" target="_blank" rel="noreferrer">TradingView</a>
+        </footer>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactions - Algo Trader</title>
+    <link rel="stylesheet" href="/src/shared/base.css">
+    <link rel="stylesheet" href="/src/pages/interactions/style.css">
+    <link rel="icon" type="image/svg+xml" href="/src/img/logo.svg">
+    <meta name="theme-color" content="#05070c">
+    <meta name="algo-api-base" content="">
+    <script type="module" src="/src/shared/sidebar.js"></script>
+    <script defer src="/src/shared/interaction-patterns.js"></script>
+    <script src="/src/shared/api-config.js" defer></script>
+    <script src="/src/shared/api-client.js" defer></script>
+    <script defer src="/src/pages/interactions/main.js"></script>
+    <link rel="stylesheet" href="/src/shared/terminal-theme.css">
+</head>
+<body data-page="interactions">
+<div id="app" class="app-shell">
+    <aside id="sidebar-root" class="sidebar"></aside>
+    <div class="app-main">
+        <header class="topbar interactions-topbar">
+            <div class="page-title">
+                <p class="eyebrow">CANDLE CLOSURE DATA</p>
+                <h1>Price action patterns</h1>
+            </div>
+            <button id="refresh-interactions" class="secondary-button" type="button">Refresh</button>
+        </header>
+
+        <main class="interactions-page">
+            <section class="interaction-filters glass-surface" aria-label="Interaction filters">
+                <div class="filter-group">
+                    <span class="filter-label">SYMBOL</span>
+                    <div id="symbol-filters" class="filter-chip-grid" role="group" aria-label="Filter by symbol"></div>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">TIMEFRAME</span>
+                    <div id="timeframe-filters" class="filter-chip-grid" role="group" aria-label="Filter by timeframe"></div>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">VIEW</span>
+                    <div id="view-filters" class="filter-chip-grid" role="group" aria-label="Choose interaction or group view"></div>
+                </div>
+                <div class="filter-group filter-group--setups" id="setup-filter-group">
+                    <span class="filter-label">SETUP</span>
+                    <div id="setup-filters" class="filter-chip-grid" role="group" aria-label="Filter by setup type"></div>
+                </div>
+            </section>
+
+            <section class="interaction-summary" aria-label="Interaction summary">
+                <article class="summary-card glass-surface">
+                    <span>Matching closures</span>
+                    <strong id="total-closures">—</strong>
+                </article>
+                <article class="summary-card glass-surface">
+                    <span id="unique-count-label">Unique patterns</span>
+                    <strong id="unique-interactions">—</strong>
+                </article>
+                <p id="interaction-status" role="status" aria-live="polite">Loading interaction frequencies…</p>
+            </section>
+
+            <section class="interaction-panel glass-surface" aria-label="Ranked candle interactions">
+                <header class="panel-heading">
+                    <div>
+                        <h2 id="interaction-panel-title">Observed interaction patterns</h2>
+                        <p id="interaction-panel-description">Categorical IDs ranked by occurrence.</p>
+                    </div>
+                    <span id="interaction-count" class="count-badge">—</span>
+                </header>
+                <div id="interaction-list" class="interaction-list">
+                    <p class="interaction-empty-state">Loading saved candle closures…</p>
+                </div>
+            </section>
+        </main>
+
+        <dialog id="interaction-modal" class="interaction-modal" aria-labelledby="interaction-modal-title">
+            <div class="interaction-modal-shell">
+                <header class="interaction-modal-header">
+                    <div class="interaction-modal-title-group">
+                    <p class="eyebrow">SIX-FIELD INTERACTION</p>
+                        <h2 id="interaction-modal-title">Candle interaction</h2>
+                        <p id="interaction-modal-subtitle" class="interaction-modal-subtitle"></p>
+                    </div>
+                    <button id="close-interaction-modal" class="modal-close" type="button" aria-label="Close details">×</button>
+                </header>
+
+                <div class="interaction-modal-content">
+                    <section class="sketch-card" aria-labelledby="sketch-title">
+                        <div class="sketch-heading">
+                            <div>
+                                <h3 id="sketch-title">Previous-range interaction</h3>
+                                <p>Shows the encoded levels. Candle direction is intentionally omitted.</p>
+                            </div>
+                            <span class="illustrative-badge">SCHEMATIC</span>
+                        </div>
+                        <div id="interaction-sketch" class="interaction-sketch"></div>
+                        <p id="sketch-note" class="sketch-note">Previous candle levels are used as reference.</p>
+                    </section>
+
+                    <section class="comparison-card" aria-labelledby="comparison-title">
+                        <div class="sketch-heading">
+                            <div>
+                                <h3 id="comparison-title">Pattern definition</h3>
+                                <p>Each segment compares the current candle with the previous candle.</p>
+                            </div>
+                            <span class="comparison-legend"><b>AB</b> above <b>EQ</b> equal <b>BL</b> below</span>
+                        </div>
+                        <p id="interaction-setup-summary" class="interaction-setup-summary"></p>
+                        <div id="interaction-comparisons" class="interaction-comparisons"></div>
+                    </section>
+                </div>
+            </div>
+        </dialog>
+    </div>
+</div>
+</body>
+</html>

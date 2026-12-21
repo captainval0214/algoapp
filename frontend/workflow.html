@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algo Trader — Background Service</title>
+    <link rel="stylesheet" href="/src/shared/base.css">
+    <link rel="stylesheet" href="/src/shared/module-pages.css">
+    <link rel="stylesheet" href="/src/pages/workflow/style.css">
+    <link rel="icon" type="image/svg+xml" href="/src/img/favicon.svg">
+    <meta name="theme-color" content="#070b13">
+    <meta name="algo-api-base" content="">
+    <script type="module" src="/src/shared/sidebar.js"></script>
+    <link rel="stylesheet" href="/src/shared/terminal-theme.css">
+</head>
+<body data-page="workflow">
+<div id="app" class="app-shell">
+    <aside id="sidebar-root" class="sidebar"></aside>
+    <div class="app-main">
+        <header class="topbar workflow-topbar">
+            <div class="page-title">
+                <p class="eyebrow">DATA COLLECTION</p>
+                <h1>Background service</h1>
+            </div>
+        </header>
+
+        <main class="module-page workflow-page">
+            <section class="module-panel glass-surface service-info-panel">
+                <div class="module-panel-heading">
+                    <div>
+                        <h2>Collection runs outside the UI</h2>
+                        <p>The background service owns candle scans, relationships, POIs, and mitigation updates.</p>
+                    </div>
+                    <span class="module-badge">SERVICE MANAGED</span>
+                </div>
+                <p class="workflow-copy">
+                    This page is informational. It does not start, stop, or reconfigure collection jobs.
+                    Review collected relationship and shape data from their module pages.
+                </p>
+                <div class="workflow-module-links">
+                    <a class="secondary-button" href="/relationships.html">View relationships</a>
+                    <a class="secondary-button" href="/shapes.html">Open Shapes &amp; Clusters</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

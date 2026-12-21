@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitigations - Algo Trader</title>
+    <link rel="stylesheet" href="/src/shared/base.css">
+    <link rel="stylesheet" href="/src/pages/mitigations/style.css">
+    <link rel="icon" type="image/svg+xml" href="/src/img/logo.svg">
+    <meta name="theme-color" content="#05070c">
+    <meta name="algo-api-base" content="">
+    <script type="module" src="/src/shared/sidebar.js"></script>
+    <script src="/src/shared/api-config.js" defer></script>
+    <script src="/src/shared/api-client.js" defer></script>
+    <script defer src="/src/pages/mitigations/main.js"></script>
+    <link rel="stylesheet" href="/src/shared/terminal-theme.css">
+</head>
+<body data-page="mitigations">
+<div id="app" class="app-shell">
+    <aside id="sidebar-root" class="sidebar"></aside>
+    <div class="app-main">
+        <header class="topbar mitigation-topbar">
+            <div class="page-title">
+                <p class="eyebrow">STORED EVENT REVIEW</p>
+                <h1>POI Mitigations</h1>
+            </div>
+            <span class="timezone-badge">NEW YORK TIME</span>
+        </header>
+
+        <main class="mitigation-page">
+            <section class="mitigation-filters glass-surface" aria-label="Mitigation filters">
+                <div class="filter-ribbon">
+                    <div class="filter-group">
+                        <span class="filter-label">SYMBOL</span>
+                        <div id="symbol-filters" class="filter-chip-grid symbols-grid" role="group" aria-label="Filter by symbol"></div>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">SOURCE TIMEFRAME</span>
+                        <div id="timeframe-filters" class="filter-chip-grid timeframe-grid" role="group" aria-label="Filter by source timeframe"></div>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">POI TYPE</span>
+                        <div id="type-filters" class="filter-chip-grid type-grid" role="group" aria-label="Filter by POI type"></div>
+                    </div>
+                </div>
+                <div class="filter-bottom-row">
+                    <label>From (NY) <input id="filter-start" type="datetime-local"></label>
+                    <label>To (NY) <input id="filter-end" type="datetime-local"></label>
+                    <button id="load-events" class="primary-button" type="button">Load events</button>
+                </div>
+            </section>
+
+            <section class="mitigation-summary" aria-label="Result summary">
+                <article class="summary-card glass-surface"><span>Matching events</span><strong id="total-events">—</strong></article>
+                <article class="summary-card glass-surface"><span>On this page</span><strong id="page-events">—</strong></article>
+                <p id="mitigation-status" role="status" aria-live="polite">Choose filters to load saved mitigation events.</p>
+            </section>
+
+            <section class="mitigation-workspace">
+                <article class="event-panel glass-surface">
+                    <header class="panel-heading">
+                        <div><h2>First-touch events</h2><p>Select an event to inspect the POI and its source candle.</p></div>
+                        <div class="page-controls">
+                            <button id="previous-page" class="secondary-button" type="button" disabled>←</button>
+                            <span id="page-label">Page 1</span>
+                            <button id="next-page" class="secondary-button" type="button" disabled>→</button>
+                        </div>
+                    </header>
+                    <div id="event-list" class="event-list" aria-label="Mitigation events">
+                        <p class="event-empty-state">No events loaded.</p>
+                    </div>
+                </article>
+
+                <aside class="detail-panel glass-surface" aria-label="Selected event details">
+                    <header class="panel-heading"><div><h2>Event details</h2><p id="detail-caption">Select an event to inspect it.</p></div></header>
+                    <div id="event-details" class="event-details"><p class="empty-state">Event details will appear here.</p></div>
+                </aside>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

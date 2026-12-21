@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stored Data - Algo Trader</title>
+    <link rel="stylesheet" href="/src/shared/base.css">
+    <link rel="stylesheet" href="/src/pages/visualization/style.css">
+    <link rel="icon" type="image/svg+xml" href="/src/img/logo.svg">
+    <meta name="theme-color" content="#05070c">
+    <meta name="algo-api-base" content="">
+    <script
+            src="https://unpkg.com/lightweight-charts@5.0.0/dist/lightweight-charts.standalone.production.js"
+            defer
+    ></script>
+    <script type="module" src="/src/shared/sidebar.js"></script>
+    <script src="/src/shared/api-config.js" defer></script>
+    <script src="/src/shared/api-client.js" defer></script>
+    <script defer src="/src/pages/visualization/main.js"></script>
+    <link rel="stylesheet" href="/src/shared/terminal-theme.css">
+</head>
+<body data-page="visualization">
+<div id="app" class="app-shell">
+    <aside id="sidebar-root" class="sidebar"></aside>
+    <div class="app-main">
+    <header class="topbar">
+        <a class="brand" href="/dashboard.html" aria-label="Algo Trader dashboard">
+            <span class="brand-mark">AT</span>
+            <span>Stored data</span>
+        </a>
+    </header>
+
+    <main class="visualization-page">
+        <header class="viz-page-heading">
+            <div>
+                <p class="eyebrow">STORED MARKET DATA</p>
+                <h1>Market visualization</h1>
+            </div>
+            <span class="viz-timezone-badge">NEW YORK TIME</span>
+        </header>
+
+        <section class="viz-symbol-ribbon" aria-label="Select symbol">
+            <span class="viz-section-label">SYMBOL</span>
+            <div class="viz-symbol-grid" id="viz-symbols">
+                <button class="viz-symbol-card is-selected" type="button" data-symbol="EURUSD" aria-pressed="true">EURUSD</button>
+                <button class="viz-symbol-card" type="button" data-symbol="GBPUSD" aria-pressed="false">GBPUSD</button>
+                <button class="viz-symbol-card" type="button" data-symbol="USDJPY" aria-pressed="false">USDJPY</button>
+                <button class="viz-symbol-card" type="button" data-symbol="GBPJPY" aria-pressed="false">GBPJPY</button>
+            </div>
+            <div class="viz-date-controls">
+                <label>From <input id="viz-start-date" type="datetime-local"></label>
+<!--                <label>To <input id="viz-end-date" type="datetime-local"></label>-->
+                <button id="load-visualization" class="primary-button" type="button">Load chart</button>
+            </div>
+        </section>
+
+        <div class="viz-market-layout">
+            <aside class="viz-timeframe-panel glass-panel" aria-label="Select chart timeframe">
+                <div class="viz-panel-heading">
+                    <h2>Timeframe</h2>
+                    <span>Chart</span>
+                </div>
+                <div id="chart-timeframes" class="viz-timeframe-grid"></div>
+            </aside>
+
+            <section class="viz-chart-card glass-panel" aria-label="Market chart">
+                <div id="viz-chart" aria-label="Candlestick chart with stored data overlays"></div>
+                <div class="viz-chart-footer">
+                    <p id="viz-status" role="status" aria-live="polite">Loading candles…</p>
+                    <p id="viz-summary"></p>
+                </div>
+            </section>
+
+            <aside class="viz-poi-panel glass-panel" aria-label="Select chart overlays">
+                <div class="viz-panel-heading">
+                    <h2>Overlays</h2>
+                    <span>Optional</span>
+                </div>
+
+                <button
+                    id="include-cisds"
+                    class="viz-overlay-card"
+                    type="button"
+                    aria-pressed="false"
+                    data-accent="blue"
+                >
+                    <span class="viz-overlay-icon" aria-hidden="true">C</span>
+                    <span><strong>CISDs</strong><small>Confirmation markers</small></span>
+                </button>
+
+                <section class="viz-poi-timeframes">
+                    <div class="viz-panel-subheading">
+                        <h3>POI timeframe</h3>
+                        <span>Sources</span>
+                    </div>
+                    <div id="poi-timeframes" class="viz-poi-timeframe-grid"></div>
+                </section>
+
+                <section class="viz-poi-types">
+                    <div class="viz-panel-subheading">
+                        <h3>POI types</h3>
+                        <div class="viz-select-actions">
+                            <button id="select-all-poi-types" type="button">All</button>
+                            <button id="clear-poi-types" type="button">Clear</button>
+                        </div>
+                    </div>
+                    <div id="poi-types" class="viz-poi-type-grid"></div>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        Charting by
+        <a href="https://www.tradingview.com/" target="_blank" rel="noreferrer">
+            TradingView
+        </a>
+    </footer>
+    </div>
+</div>
+</body>
+</html>

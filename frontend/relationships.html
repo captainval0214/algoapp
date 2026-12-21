@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationships - Algo Trader</title>
+    <link rel="stylesheet" href="/src/shared/base.css">
+    <link rel="stylesheet" href="/src/shared/module-pages.css">
+    <link rel="stylesheet" href="/src/pages/relationships/style.css">
+    <link rel="icon" type="image/svg+xml" href="/src/img/favicon.svg">
+    <meta name="theme-color" content="#070b13">
+    <meta name="algo-api-base" content="">
+    <script type="module" src="/src/shared/sidebar.js"></script>
+    <script defer src="/src/shared/relationship-visual.js"></script>
+    <script src="/src/shared/api-config.js" defer></script>
+    <script src="/src/shared/api-client.js" defer></script>
+    <script defer src="/src/pages/relationships/main.js"></script>
+    <link rel="stylesheet" href="/src/shared/terminal-theme.css">
+</head>
+<body data-page="relationships">
+<div id="app" class="app-shell">
+    <aside id="sidebar-root" class="sidebar"></aside>
+    <div class="app-main">
+        <header class="topbar module-topbar">
+            <div class="page-title">
+                <p class="eyebrow">MARKET RELATIONSHIP MODULE</p>
+                <h1>Relationships</h1>
+            </div>
+            <button id="refresh-relationship-summary" class="secondary-button" type="button">Refresh</button>
+        </header>
+
+        <main class="module-page relationships-page">
+            <section class="module-intro">
+                <div>
+                    <h2>Stored SMT and PSP events</h2>
+                    <p>Choose a symbol pair and timeframe. Each timestamp stores one relationship row with independent high and low SMT flags; PSP follows from opposing trends.</p>
+                </div>
+                <span class="module-status-pill" id="relationship-status" role="status" aria-live="polite">
+                    Loading stored data…
+                </span>
+            </section>
+
+            <section class="module-panel glass-surface relationship-filter-panel" aria-label="Relationship filters">
+                <div class="relationship-pair-grid">
+                    <div class="choice-group">
+                        <span class="choice-label">LEFT SYMBOL</span>
+                        <div id="left-symbol-options" class="choice-grid" role="group" aria-label="Left symbol"></div>
+                    </div>
+                    <span class="pair-divider" aria-hidden="true">/</span>
+                    <div class="choice-group">
+                        <span class="choice-label">RIGHT SYMBOL</span>
+                        <div id="right-symbol-options" class="choice-grid" role="group" aria-label="Right symbol"></div>
+                    </div>
+                </div>
+                <div class="choice-group timeframe-group">
+                    <span class="choice-label">TIMEFRAME</span>
+                    <div id="relationship-timeframes" class="choice-grid" role="group" aria-label="Relationship timeframe"></div>
+                </div>
+            </section>
+
+            <section class="module-stat-grid" aria-label="Relationship counts">
+                <article class="module-stat glass-surface">
+                    <span>Stored pair timestamps</span>
+                    <strong id="stored-relationships">—</strong>
+                </article>
+                <article class="module-stat glass-surface">
+                    <span>Loaded rows with SMT</span>
+                    <strong id="smt-total">—</strong>
+                </article>
+                <article class="module-stat glass-surface">
+                    <span>Loaded rows with PSP</span>
+                    <strong id="psp-total">—</strong>
+                </article>
+            </section>
+
+            <section class="module-panel glass-surface relationship-tape">
+                <header class="module-panel-heading relationship-tape-heading">
+                    <div>
+                        <p class="eyebrow">TIMESTAMP TAPE</p>
+                        <h2>Relationship events</h2>
+                        <p>Only timestamps with SMT, PSP, or both are shown. Confluence marks SMT and PSP at the same time.</p>
+                    </div>
+                    <span id="relationship-row-count" class="module-badge">—</span>
+                </header>
+                <div class="relationship-view-controls">
+                    <div class="relationship-tabbar" role="tablist" aria-label="Filter relationship rows">
+                        <button id="relationship-tab-all" class="relationship-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="relationship-records" data-view="all">
+                            All <span id="tab-count-all">—</span>
+                        </button>
+                        <button id="relationship-tab-confluence" class="relationship-tab" type="button" role="tab" aria-selected="false" aria-controls="relationship-records" data-view="confluence" tabindex="-1">
+                            Confluence <span id="tab-count-confluence">—</span>
+                        </button>
+                        <button id="relationship-tab-smt" class="relationship-tab" type="button" role="tab" aria-selected="false" aria-controls="relationship-records" data-view="smt" tabindex="-1">
+                            SMT <span id="tab-count-smt">—</span>
+                        </button>
+                        <button id="relationship-tab-psp" class="relationship-tab" type="button" role="tab" aria-selected="false" aria-controls="relationship-records" data-view="psp" tabindex="-1">
+                            PSP <span id="tab-count-psp">—</span>
+                        </button>
+                    </div>
+                    <div class="relationship-legend" aria-label="Signal legend">
+                        <span><i class="legend-swatch legend-high"></i>High SMT</span>
+                        <span><i class="legend-swatch legend-low"></i>Low SMT</span>
+                        <span><i class="legend-swatch legend-psp"></i>PSP</span>
+                    </div>
+                </div>
+                <div id="relationship-records" class="relationship-record-list" role="tabpanel" aria-live="polite">
+                    <p class="module-empty">Choose filters to load stored relationship rows.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

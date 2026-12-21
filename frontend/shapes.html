@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candle Geometry - Algo Trader</title>
+    <link rel="stylesheet" href="/src/shared/base.css">
+    <link rel="stylesheet" href="/src/shared/module-pages.css">
+    <link rel="stylesheet" href="/src/pages/shapes/style.css">
+    <link rel="icon" type="image/svg+xml" href="/src/img/favicon.svg">
+    <meta name="theme-color" content="#070b13">
+    <meta name="algo-api-base" content="">
+    <script type="module" src="/src/shared/sidebar.js"></script>
+    <script src="/src/shared/api-config.js" defer></script>
+    <script src="/src/shared/api-client.js" defer></script>
+    <script defer src="/src/pages/shapes/main.js"></script>
+    <link rel="stylesheet" href="/src/shared/terminal-theme.css">
+</head>
+<body data-page="shapes">
+<div id="app" class="app-shell">
+    <aside id="sidebar-root" class="sidebar"></aside>
+    <div class="app-main">
+        <header class="topbar module-topbar">
+            <div class="page-title">
+                <p class="eyebrow">MARKET STRUCTURE · READ ONLY</p>
+                <h1>Candle Geometry</h1>
+            </div>
+            <button id="refresh-shape-summary" class="secondary-button" type="button">Refresh snapshot</button>
+        </header>
+        <main class="module-page shapes-page">
+            <section class="module-intro">
+                <div>
+                    <h2>Stored shape profiles</h2>
+                    <p>Review geometry signatures and saved model centers calculated by the private analysis service.</p>
+                </div>
+                <span id="shape-status" class="module-status-pill" role="status" aria-live="polite">Loading saved snapshot…</span>
+            </section>
+            <section class="module-stat-grid" aria-label="Candle geometry summary">
+                <article class="module-stat glass-surface"><span>Stored geometries</span><strong id="stored-shape-count">—</strong></article>
+                <article class="module-stat glass-surface"><span>Saved shape centers</span><strong id="saved-shape-count">—</strong></article>
+                <article class="module-stat glass-surface"><span>Snapshot status</span><strong id="shape-model-state" class="model-state-value">Checking…</strong></article>
+            </section>
+            <section class="module-panel glass-surface cluster-panel">
+                <header class="module-panel-heading">
+                    <div>
+                        <p class="eyebrow">MODEL SNAPSHOT</p>
+                        <h2>Saved candle profiles</h2>
+                        <p>Inspect representative upper wick, body, and lower wick proportions.</p>
+                    </div>
+                    <span id="cluster-center-badge" class="module-badge">Loading saved centers…</span>
+                </header>
+                <div class="cluster-browser">
+                    <div id="cluster-centers" class="cluster-grid" role="group" aria-label="Saved candle shape profiles">
+                        <p class="module-empty">Loading saved profiles…</p>
+                    </div>
+                    <div id="selected-cluster-preview" class="cluster-preview glass-surface" aria-live="polite">
+                        <p class="module-empty">Select a profile to inspect its candle geometry.</p>
+                    </div>
+                </div>
+                <p class="cluster-direction-note">Profiles describe candle proportions only. This portfolio UI reads saved results; calculation and model generation remain in the private service.</p>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

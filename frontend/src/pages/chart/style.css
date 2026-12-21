@@ -1,0 +1,33 @@
+.chart-workspace {
+  display: flex;
+  height: calc(100dvh - 80px);
+  min-height: 0;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 11px 6px;
+}
+
+.toolbar {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.toolbar label { min-width: 102px; gap: 4px; color: #8b98aa; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+.toolbar label:nth-child(3) { min-width: 145px; }
+.toolbar input, .toolbar select { min-height: 31px; padding: 4px 8px; background: rgba(5, 8, 14, .88); font-size: 10px; }
+.toolbar .primary-button { min-width: 102px; min-height: 31px; }
+.chart-panel { border-color: rgba(92, 139, 193, .2); border-radius: 10px; background: #030711; box-shadow: inset 0 1px rgba(123, 164, 214, .035), 0 12px 34px rgba(0, 0, 0, .32); }
+#chart { width: 100%; height: 100%; min-height: 0; flex: 1; }
+.chart-status { min-height: 25px; margin: 0; padding: 6px 10px; border-top: 1px solid var(--border); color: var(--muted); font-size: 9px; white-space: pre-wrap; }
+.app-main > footer { padding: 4px 12px; text-align: right; }
+
+@media (max-width: 700px) {
+  .chart-workspace { height: calc(100dvh - 72px); padding: 7px; gap: 7px; }
+  .toolbar { align-items: stretch; flex-wrap: wrap; }
+  .toolbar label { min-width: calc(50% - 6px); flex: 1 1 calc(50% - 6px); }
+  .toolbar label:nth-child(3) { min-width: calc(50% - 6px); }
+  .toolbar .primary-button { flex: 1 1 100%; }
+  #chart { min-height: 280px; }
+}

@@ -1,0 +1,6 @@
+.workflow-page { align-items: flex-start; }
+.service-info-panel { width: min(100%, 760px); }
+.workflow-copy { margin: 0; padding: 13px; color: #8797ad; font-size: 9px; line-height: 1.7; }
+.workflow-module-links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 13px 13px; }
+.workflow-module-links a { display: inline-flex; align-items: center; justify-content: center; color: #a9c4e5; text-decoration: none; }
+.workflow-module-links a:hover { color: #d7e9fc; }
