@@ -2,6 +2,21 @@
 
 A portfolio demo of a multi-page foreign-exchange analytics workspace. The browser interface talks to a Python API that reads bundled market snapshots and selected precomputed analysis from local SQLite databases.
 
+## Live demo
+
+[Open the live Market Analysis Terminal](https://algoapp-portfolio.onrender.com/dashboard.html)
+
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/dashboard.png" alt="Dashboard overview with historical data coverage" width="48%">
+  <img src="screenshots/chart.png" alt="EURUSD candlestick chart" width="48%">
+</p>
+<p align="center">
+  <img src="screenshots/visualization.png" alt="Market visualization with timeframe and POI controls" width="48%">
+  <img src="screenshots/calendar.png" alt="Economic calendar in New York time" width="48%">
+</p>
+
 ## What the demo includes
 
 - **Dashboard:** summary cards and coverage for the bundled sample period.
