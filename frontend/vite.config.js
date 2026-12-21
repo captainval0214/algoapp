@@ -16,6 +16,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: fileURLToPath(new URL("./index.html", import.meta.url)),
+        calendar: fileURLToPath(new URL("./calendar.html", import.meta.url)),
         dashboard: fileURLToPath(new URL("./dashboard.html", import.meta.url)),
         chart: fileURLToPath(new URL("./chart.html", import.meta.url)),
         candleAnalysis: fileURLToPath(new URL("./candle-analysis.html", import.meta.url)),

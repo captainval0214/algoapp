@@ -1,3 +1,5 @@
+import * as LightweightCharts from "lightweight-charts";
+
 const API_BASE_URL = window.ALGO_API_BASE_URL;
 const chartContainer = document.querySelector("#viz-chart");
 const statusElement = document.querySelector("#viz-status");
@@ -170,7 +172,7 @@ function formatPrice(price) {
 }
 
 function initializeChart() {
-  chartLibrary = window.LightweightCharts;
+  chartLibrary = LightweightCharts;
   if (!chartLibrary) {
     statusElement.textContent =
       "The chart library did not load. Check your internet connection and refresh.";

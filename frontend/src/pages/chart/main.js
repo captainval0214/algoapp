@@ -1,3 +1,5 @@
+import * as LightweightCharts from "lightweight-charts";
+
 const API_BASE_URL = window.ALGO_API_BASE_URL;
 const INITIAL_VISIBLE_CANDLES = 200;
 const DEFAULT_PRICE_PRECISION = 5;
@@ -18,7 +20,7 @@ const newYorkTimeFormatter = new Intl.DateTimeFormat("en-US", {
   hourCycle: "h23"
 });
 
-const chartLibrary = window.LightweightCharts;
+const chartLibrary = LightweightCharts;
 
 let chart = null;
 let candleSeries = null;
